@@ -9,17 +9,17 @@ const GuestPickerComponent = ({ selectedNumber, setSelectedNumber }) => {
     if (selectedNumber < 12) setSelectedNumber(selectedNumber + 1);
   };
   return (
-    <View className="flex flex-row items-center rounded-xl text-base overflow-hidden border border-[#F1D3D3]">
+    <View className="flex flex-row items-center rounded-xl text-base overflow-hidden border border-[#E1EEE7]">
       <TouchableOpacity onPress={decrement} className="rounded">
-        <Text className="text-[#9E0708] text-lg bg-[#FDF3F3] px-3 py-1 font-bold">
+        <Text className="text-[#03402F] text-lg bg-[#F4FAF7] px-3 py-1 font-bold">
           -
         </Text>
       </TouchableOpacity>
-      <Text className="px-3 text-[#9E0708] bg-white text-lg font-semibold">
+      <Text className="px-3 text-[#03402F] bg-white text-lg font-semibold">
         {selectedNumber}
       </Text>
       <TouchableOpacity onPress={increment} className="rounded">
-        <Text className="text-[#9E0708] text-lg bg-[#FDF3F3] px-3 py-1 font-bold">
+        <Text className="text-[#03402F] text-lg bg-[#F4FAF7] px-3 py-1 font-bold">
           +
         </Text>
       </TouchableOpacity>

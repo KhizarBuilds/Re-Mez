@@ -83,7 +83,7 @@ const FindSlots = ({
       <View className={`flex ${selectedSlot != null && "flex-row"} `}>
         <View className={`${selectedSlot != null && "flex-1"}`}>
           <TouchableOpacity onPress={handlePress}>
-            <Text className="text-center text-lg font-semibold text-white bg-[#9E0708] p-3 my-3 mx-2 rounded-xl">
+            <Text className="text-center text-lg font-semibold text-white bg-[#03402F] p-3 my-3 mx-2 rounded-xl">
               Find Slots
             </Text>
           </TouchableOpacity>
@@ -91,7 +91,7 @@ const FindSlots = ({
         {selectedSlot != null && (
           <View className="flex-1">
             <TouchableOpacity onPress={handleBooking}>
-              <Text className="text-center text-white text-lg font-semibold bg-[#AA2D2B] p-3 my-3 mx-2 rounded-xl">
+              <Text className="text-center text-white text-lg font-semibold bg-[#0A4C38] p-3 my-3 mx-2 rounded-xl">
                 Book Slot
               </Text>
             </TouchableOpacity>
@@ -107,7 +107,7 @@ const FindSlots = ({
                 selectedSlot && selectedSlot !== slot ? "opacity-50" : ""
               }`}
               style={{
-                backgroundColor: selectedSlot === slot ? "#9E0708" : "#FDF3F3",
+                backgroundColor: selectedSlot === slot ? "#03402F" : "#F4FAF7",
               }}
               onPress={() => handleSlotPress(slot)}
               disabled={
@@ -116,7 +116,7 @@ const FindSlots = ({
             >
               <Text
                 className={`font-bold ${
-                  selectedSlot === slot ? "text-white" : "text-[#9E0708]"
+                  selectedSlot === slot ? "text-white" : "text-[#03402F]"
                 }`}
               >
                 {slot}
@@ -138,7 +138,7 @@ const FindSlots = ({
         }}
       >
         <View className="flex-1 bg-[#00000080] justify-end">
-          <View className="bg-white mx-4 rounded-t-2xl p-4 pb-6 border border-[#F1D3D3]">
+          <View className="bg-white mx-4 rounded-t-2xl p-4 pb-6 border border-[#E1EEE7]">
             {formVisible && (
               <Formik
                 initialValues={{ fullName: "", phoneNumber: "" }}
@@ -158,11 +158,11 @@ const FindSlots = ({
                       <Ionicons
                         name="close-sharp"
                         size={30}
-                        color={"#9E0708"}
+                        color={"#03402F"}
                         onPress={handleCloseModal}
                       />
                     </View>
-                    <Text className="text-[#9E0708] mt-4 mb-2 font-semibold">Name</Text>
+                    <Text className="text-[#03402F] mt-4 mb-2 font-semibold">Name</Text>
                     <ThemedInput
                       onChangeText={handleChange("fullName")}
                       value={values.fullName}
@@ -170,11 +170,11 @@ const FindSlots = ({
                     />
 
                     {touched.fullName && errors.fullName && (
-                      <Text className="text-red-500 text-xs mb-2">
+                      <Text className="text-[#0A4C38] text-xs mb-2">
                         {errors.fullName}
                       </Text>
                     )}
-                    <Text className="text-[#9E0708] mt-4 mb-2 font-semibold">
+                    <Text className="text-[#03402F] mt-4 mb-2 font-semibold">
                       Phone Number
                     </Text>
                     <ThemedInput
@@ -184,7 +184,7 @@ const FindSlots = ({
                     />
 
                     {touched.phoneNumber && errors.phoneNumber && (
-                      <Text className="text-red-500 text-xs mb-2">
+                      <Text className="text-[#0A4C38] text-xs mb-2">
                         {errors.phoneNumber}
                       </Text>
                     )}

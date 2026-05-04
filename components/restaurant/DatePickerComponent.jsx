@@ -19,11 +19,11 @@ const DatePickerComponent = ({ date, setDate }) => {
       <TouchableOpacity
         onPress={handlePress}
         className={`rounded-xl text-base ${
-          Platform.OS === "android" && "px-2 py-1 justify-center bg-[#FDF3F3]"
+          Platform.OS === "android" && "px-2 py-1 justify-center bg-[#F4FAF7]"
         } `}
       >
         {Platform.OS === "android" && (
-          <Text className="px-2 py-1 bg-[#FDF3F3] text-[#9E0708] font-semibold rounded-lg">
+          <Text className="px-2 py-1 bg-[#F4FAF7] text-[#03402F] font-semibold rounded-lg">
             {date.toLocaleDateString()}
           </Text>
         )}

@@ -9,7 +9,7 @@ const SectionHeader = ({ title, className = "" }) => {
     <View className={`px-4 pt-2 pb-3 flex-row items-center ${className}`}>
       <Text
         style={{ fontSize: titleSize }}
-        className="text-[#9E0708] mr-2 font-semibold"
+        className="text-[#03402F] mr-2 font-semibold"
       >
         {title}
       </Text>

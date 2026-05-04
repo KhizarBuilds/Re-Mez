@@ -5,9 +5,10 @@ import {
   ScrollView,
   FlatList,
   Dimensions,
-  Image,
+  PixelRatio,
   Linking,
 } from "react-native";
+import { Image } from "expo-image";
 import React, { useEffect, useRef, useState } from "react";
 import { useLocalSearchParams } from "expo-router";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -19,6 +20,8 @@ import GuestPickerComponent from "../../components/restaurant/GuestPickerCompone
 import FindSlots from "../../components/restaurant/FindSlots";
 import { AppTheme } from "../../theme/colors";
 import SurfaceCard from "../../components/ui/SurfaceCard";
+import fallbackImage from "../../assets/images/homeBanner.png";
+import { normalizeImageUrl, optimizeImageUrl } from "../../utils/imageUrl";
 
 export default function Restaurant() {
   const { restaurant } = useLocalSearchParams();
@@ -33,6 +36,7 @@ export default function Restaurant() {
   const [selectedSlot, setSelectedSlot] = useState(null);
   const [selectedNumber, setSelectedNumber] = useState(2);
   const [date, setDate] = useState(new Date());
+  const [failedImageMap, setFailedImageMap] = useState({});
 
   const handleNextImage = () => {
     const carouselLength = carouselData[0]?.images.length;
@@ -64,6 +68,14 @@ export default function Restaurant() {
   };
 
   const carouselItem = ({ item }) => {
+    const normalizedUri = normalizeImageUrl(item);
+    const useFallback = !normalizedUri || failedImageMap[item];
+    const targetW = Math.min(1400, Math.ceil(windowWidth * PixelRatio.get()));
+    const displayUri =
+      useFallback || !normalizedUri
+        ? null
+        : optimizeImageUrl(normalizedUri, targetW);
+
     return (
       <View style={{ width: windowWidth - 2 }} className="h-64 relative">
         <View
@@ -125,15 +137,27 @@ export default function Restaurant() {
           ))}
         </View>
         <Image
-          source={{ uri: item }}
+          source={displayUri ?? fallbackImage}
+          placeholder={fallbackImage}
+          placeholderContentFit="cover"
+          contentFit="cover"
+          cachePolicy="memory-disk"
+          priority="high"
+          recyclingKey={displayUri ?? `fallback-${item}`}
+          transition={80}
+          onError={() => {
+            console.log("Carousel image failed:", item);
+            setFailedImageMap((prev) => ({ ...prev, [item]: true }));
+          }}
           style={{
             opacity: 0.5,
             backgroundColor: "black",
             marginRight: 20,
             marginLeft: 5,
             borderRadius: 25,
+            height: 256,
+            width: windowWidth - 27,
           }}
-          className="h-64"
         />
       </View>
     );
@@ -170,6 +194,27 @@ export default function Restaurant() {
           carouselImages.push(carouselDoc.data());
         });
         setCarouselData(carouselImages);
+
+        const carouselUrls = carouselImages[0]?.images;
+        if (Array.isArray(carouselUrls) && carouselUrls.length > 0) {
+          const maxW = Math.min(
+            1400,
+            Math.ceil(Dimensions.get("window").width * PixelRatio.get())
+          );
+          const urls = [
+            ...new Set(
+              carouselUrls
+                .map((item) => {
+                  const n = normalizeImageUrl(item);
+                  return n ? optimizeImageUrl(n, maxW) : null;
+                })
+                .filter(Boolean)
+            ),
+          ];
+          if (urls.length > 0) {
+            Image.prefetch(urls, "memory-disk").catch(() => {});
+          }
+        }
 
         const slotsQuery = query(
           collection(db, "slots"),
@@ -213,10 +258,10 @@ export default function Restaurant() {
     >
       <ScrollView className="h-full" contentContainerStyle={{ paddingBottom: 24 }}>
         <SurfaceCard className="flex-1 mt-2 mb-1 mx-3 p-3">
-          <Text className="text-2xl text-[#9E0708] mr-2 font-bold">
+          <Text className="text-2xl text-[#03402F] mr-2 font-bold">
             {restaurant}
           </Text>
-          <View className="border-b border-[#F1D3D3] mt-2" />
+          <View className="border-b border-[#E1EEE7] mt-2" />
         </SurfaceCard>
 
         <View className="h-64 max-w-[98%] mx-2 rounded-[25px] mt-2">
@@ -233,12 +278,12 @@ export default function Restaurant() {
 
         <SurfaceCard className="mx-3 mt-3 p-3">
           <View className="flex-row">
-            <Ionicons name="location-sharp" size={22} color="#9E0708" />
+            <Ionicons name="location-sharp" size={22} color="#03402F" />
             <Text className="max-w-[85%] text-[#2A2A2A] ml-2">
               {restaurantData?.address}{" "}
               <Text
                 onPress={handleLocation}
-                className="underline text-[#9E0708] italic font-semibold"
+                className="underline text-[#03402F] italic font-semibold"
               >
                 | Get Direction
               </Text>
@@ -246,7 +291,7 @@ export default function Restaurant() {
           </View>
 
           <View className="flex-row pt-3">
-            <Ionicons name="time" size={20} color="#9E0708" />
+            <Ionicons name="time" size={20} color="#03402F" />
             <Text className="max-w-[75%] mx-2 font-semibold text-[#2A2A2A]">
               {restaurantData?.opening} - {restaurantData?.closing}
             </Text>
@@ -254,9 +299,9 @@ export default function Restaurant() {
         </SurfaceCard>
 
         <SurfaceCard className="flex-1 mx-3 mt-3 p-2">
-          <View className="flex-1 flex-row m-2 p-2 bg-[#FDF3F3] rounded-xl justify-end items-center">
+          <View className="flex-1 flex-row m-2 p-2 bg-[#F4FAF7] rounded-xl justify-end items-center">
             <View className="flex-1 flex-row">
-              <Ionicons name="calendar" size={20} color="#9E0708" />
+              <Ionicons name="calendar" size={20} color="#03402F" />
               <Text className="text-[#2A2A2A] mx-2 text-base">
                 Select booking date
               </Text>
@@ -264,9 +309,9 @@ export default function Restaurant() {
             <DatePickerComponent date={date} setDate={setDate} />
           </View>
 
-          <View className="flex-1 flex-row bg-[#FDF3F3] rounded-xl m-2 p-2 justify-end items-center">
+          <View className="flex-1 flex-row bg-[#F4FAF7] rounded-xl m-2 p-2 justify-end items-center">
             <View className="flex-1 flex-row">
-              <Ionicons name="people" size={20} color="#9E0708" />
+              <Ionicons name="people" size={20} color="#03402F" />
               <Text className="text-[#2A2A2A] mx-2 text-base">
                 Select number of guests
               </Text>

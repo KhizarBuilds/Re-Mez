@@ -12,6 +12,7 @@ import {
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import PrimaryButton from "../../components/ui/PrimaryButton";
 import SurfaceCard from "../../components/ui/SurfaceCard";
+import Ionicons from "@expo/vector-icons/Ionicons";
 const history = () => {
   const [userEmail, setUserEmail] = useState(null);
   const [bookings, setBookings] = useState([]);
@@ -57,13 +58,19 @@ const history = () => {
 
   if (loading) {
     return (
-      <SafeAreaView className="flex-1 justify-center items-center bg-[#F8EDED]">
-        <Text className="text-[#9E0708] font-semibold">Loading...</Text>
+      <SafeAreaView className="flex-1 justify-center items-center bg-white">
+        <Text className="text-[#03402F] font-semibold">Loading...</Text>
       </SafeAreaView>
     );
   }
   return (
-    <SafeAreaView className="flex-1 bg-[#F8EDED]">
+    <SafeAreaView className="flex-1 bg-white">
+      <View className="px-4 pt-2 pb-3">
+        <Text className="text-[#03402F] text-3xl font-bold">Your Reservations</Text>
+        <Text className="text-[#6B8178] mt-1">
+          Review your past and upcoming bookings.
+        </Text>
+      </View>
       {userEmail ? (
         <FlatList
           data={bookings}
@@ -72,11 +79,28 @@ const history = () => {
           keyExtractor={(item) => item.id}
           renderItem={({ item }) => (
             <SurfaceCard className="mx-3 my-2 p-4">
-              <Text className="text-[#2A2A2A]"><Text className="font-semibold text-[#9E0708]">Date:</Text> {item.date}</Text>
-              <Text className="text-[#2A2A2A]"><Text className="font-semibold text-[#9E0708]">Slot:</Text> {item.slot}</Text>
-              <Text className="text-[#2A2A2A]"><Text className="font-semibold text-[#9E0708]">Guests:</Text> {item.guests}</Text>
-              <Text className="text-[#2A2A2A]"><Text className="font-semibold text-[#9E0708]">Restaurant:</Text> {item?.restaurant}</Text>
-              <Text className="text-[#2A2A2A]"><Text className="font-semibold text-[#9E0708]">Email:</Text> {item.email}</Text>
+              <View className="flex-row items-center justify-between pb-2 border-b border-[#EAF2EE]">
+                <Text className="text-[#0E251C] font-semibold text-lg max-w-[75%]" numberOfLines={1}>
+                  {item?.restaurant || "Restaurant"}
+                </Text>
+                <View className="bg-[#EEF8F2] px-2 py-1 rounded-full">
+                  <Text className="text-[#0A6A4A] text-xs font-semibold">Booked</Text>
+                </View>
+              </View>
+              <View className="pt-3">
+                <Text className="text-[#2A2A2A] mb-1">
+                  <Ionicons name="calendar-outline" size={14} color="#45705F" />{" "}
+                  <Text className="font-medium">Date:</Text> {item.date}
+                </Text>
+                <Text className="text-[#2A2A2A] mb-1">
+                  <Ionicons name="time-outline" size={14} color="#45705F" />{" "}
+                  <Text className="font-medium">Slot:</Text> {item.slot}
+                </Text>
+                <Text className="text-[#2A2A2A]">
+                  <Ionicons name="people-outline" size={14} color="#45705F" />{" "}
+                  <Text className="font-medium">Guests:</Text> {item.guests}
+                </Text>
+              </View>
             </SurfaceCard>
           )}
           contentContainerStyle={{ paddingBottom: 20 }}

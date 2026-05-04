@@ -1,12 +1,12 @@
 export const AppTheme = {
   colors: {
-    background: "#F8EDED",
-    surface: "#FFFFFF",
+    background: "#FFFFFF",
+    surface: "#F2FAF7",
     textPrimary: "#2A2A2A",
     textSecondary: "#6C6C6C",
-    border: "#F1D3D3",
-    accent: "#0D4F3C",
-    accentContrast: "#D4924A",
+    border: "#E1EEE7",
+    accent: "#03402F",
+    accentContrast: "#C6E5D7",
     warning: "#F49B33",
   },
   radius: {

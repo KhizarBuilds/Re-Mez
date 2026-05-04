@@ -11,7 +11,6 @@ import { useRouter } from "expo-router";
 import { createUserWithEmailAndPassword } from "firebase/auth";
 import React from "react";
 import { SafeAreaView } from "react-native-safe-area-context";
-import logo from "../../assets/images/dinetimelogo.png";
 const entryImg = require("../../assets/images/Frame.png");
 import { Formik } from "formik";
 import validationSchema from "../../utils/authSchema";
@@ -95,10 +94,20 @@ const Signup = () => {
     }
   };
   return (
-    <SafeAreaView className={`bg-[#F8EDED]`}>
+    <SafeAreaView className="flex-1 bg-[#F2FAF7]">
       <ScrollView contentContainerStyle={{ height: "100%" }}>
         <View className="m-2 flex justify-center items-center">
-          <Image source={logo} style={{ width: 200, height: 100 }} />
+          <View className="items-center mb-2">
+            <Text
+              style={{ letterSpacing: 1 }}
+              className="text-[#0F2C22] text-[56px] font-extrabold"
+            >
+              Mez
+            </Text>
+            <Text className="text-[#6E6A60] text-[13px] tracking-widest">
+              book your perfect table
+            </Text>
+          </View>
           <Text className="text-lg text-center text-[#2A2A2A] font-bold mb-6">
             Let's get you started
           </Text>
@@ -118,7 +127,7 @@ const Signup = () => {
                 touched,
               }) => (
                 <View className="w-full">
-                  <Text className="text-[#9E0708] mt-2 mb-2 font-semibold">Email</Text>
+                  <Text className="text-[#03402F] mt-2 mb-2 font-semibold">Email</Text>
                   <ThemedInput
                     keyboardType="email-address"
                     onChangeText={handleChange("email")}
@@ -127,11 +136,11 @@ const Signup = () => {
                   />
 
                   {touched.email && errors.email && (
-                    <Text className="text-red-500 text-xs mb-2">
+                    <Text className="text-[#0A4C38] text-xs mb-2">
                       {errors.email}
                     </Text>
                   )}
-                  <Text className="text-[#9E0708] mt-4 mb-2 font-semibold">Password</Text>
+                  <Text className="text-[#03402F] mt-4 mb-2 font-semibold">Password</Text>
                   <ThemedInput
                     secureTextEntry
                     onChangeText={handleChange("password")}
@@ -140,7 +149,7 @@ const Signup = () => {
                   />
 
                   {touched.password && errors.password && (
-                    <Text className="text-red-500 text-xs mb-2">
+                    <Text className="text-[#0A4C38] text-xs mb-2">
                       {errors.password}
                     </Text>
                   )}
@@ -157,22 +166,22 @@ const Signup = () => {
                 <Text className="text-[#2A2A2A] font-semibold">
                   Already a User?{" "}
                 </Text>
-                <Text className="text-base font-semibold underline text-[#9E0708]">
+                <Text className="text-base font-semibold underline text-[#03402F]">
                   Sign in
                 </Text>
               </TouchableOpacity>
 
               <Text className="text-center text-base font-semibold mb-4 text-[#6C6C6C]">
-                <View className="border-b-2 border-[#B14241] p-2 mb-1 w-24" />{" "}
+                <View className="border-b-2 border-[#C6E5D7] p-2 mb-1 w-24" />{" "}
                 or{" "}
-                <View className="border-b-2 border-[#B14241] p-2 mb-1 w-24" />
+                <View className="border-b-2 border-[#C6E5D7] p-2 mb-1 w-24" />
               </Text>
               <TouchableOpacity
                 className="flex flex-row justify-center mb-5 p-2 items-center"
                 onPress={handleGuest}
               >
                 <Text className="text-[#2A2A2A] font-semibold">Be a</Text>
-                <Text className="text-base font-semibold underline text-[#9E0708]">
+                <Text className="text-base font-semibold underline text-[#03402F]">
                   {" "}
                   Guest User
                 </Text>
@@ -180,14 +189,14 @@ const Signup = () => {
             </View>
           </SurfaceCard>
         </View>
-        <View className="flex-1">
+        <View style={{ width: "100%", height: 220 }}>
           <Image
             source={entryImg}
-            className="w-full h-full"
+            style={{ width: "100%", height: "100%" }}
             resizeMode="contain"
           />
         </View>
-        <StatusBar barStyle={"dark-content"} backgroundColor={AppTheme.colors.background} />
+        <StatusBar barStyle={"dark-content"} backgroundColor={AppTheme.colors.surface} />
       </ScrollView>
     </SafeAreaView>
   );

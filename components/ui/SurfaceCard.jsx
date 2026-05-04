@@ -8,7 +8,7 @@ const SurfaceCard = ({ children, className = "" }) => {
   return (
     <View
       style={{ borderRadius }}
-      className={`bg-white border border-[#F1D3D3] ${className}`}
+      className={`bg-[#F2FAF7] border border-[#C6E5D7] ${className}`}
     >
       {children}
     </View>

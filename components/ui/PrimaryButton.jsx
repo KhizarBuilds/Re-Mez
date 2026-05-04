@@ -10,7 +10,7 @@ const PrimaryButton = ({ title, onPress, className = "", textClassName = "" }) =
     <TouchableOpacity
       onPress={onPress}
       style={{ minHeight: buttonMinHeight }}
-      className={`px-4 py-3 my-2 bg-[#9E0708] rounded-xl justify-center ${className}`}
+      className={`px-4 py-3 my-2 bg-[#03402F] rounded-xl justify-center ${className}`}
       activeOpacity={0.85}
     >
       <Text
